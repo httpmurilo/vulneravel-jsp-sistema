@@ -1,0 +1,19 @@
+﻿<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="http://xmlns.jcp.org/jsf/html">
+<h:head>
+    <title>Erro - Insecure JSF Legacy Lab</title>
+    <link rel="stylesheet" type="text/css" href="css/legacy.css" />
+</h:head>
+<h:body>
+<div class="banner">LABORATORIO INSEGURO - USO SOMENTE LOCAL E AUTORIZADO</div>
+<div class="container">
+    <h2>Erro de Aplicacao</h2>
+    <p>Mensagem: <h:outputText value="#{requestScope['javax.servlet.error.message']}" escape="false" /></p>
+    <p>Exception: <h:outputText value="#{requestScope['javax.servlet.error.exception']}" escape="false" /></p>
+    <p>URI: <h:outputText value="#{requestScope['javax.servlet.error.request_uri']}" /></p>
+    <p>Status: <h:outputText value="#{requestScope['javax.servlet.error.status_code']}" /></p>
+    <p><a href="login.xhtml">Voltar ao login</a></p>
+</div>
+</h:body>
+</html>

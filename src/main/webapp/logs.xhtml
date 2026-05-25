@@ -1,0 +1,52 @@
+﻿<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="http://xmlns.jcp.org/jsf/html"
+      xmlns:f="http://xmlns.jcp.org/jsf/core">
+<h:head>
+    <title>Logs - Insecure JSF Legacy Lab</title>
+    <link rel="stylesheet" type="text/css" href="css/legacy.css" />
+</h:head>
+<h:body>
+<div class="banner">LABORATORIO INSEGURO - USO SOMENTE LOCAL E AUTORIZADO</div>
+<div class="container">
+    <div class="menu">
+        <a href="users.xhtml">Usuarios</a>
+        <a href="admin.xhtml">Admin</a>
+        <a href="config.xhtml">Configuracao</a>
+    </div>
+
+    <h2>Historico / Logs</h2>
+
+    <h:form>
+        <h:panelGrid columns="3" cellpadding="4">
+            <h:outputText value="Quantidade" />
+            <h:inputText value="#{logsBean.limitText}" styleClass="input" />
+            <h:commandButton value="Atualizar" action="#{logsBean.refresh}" />
+        </h:panelGrid>
+    </h:form>
+
+    <h:dataTable value="#{logsBean.logs}" var="log" styleClass="table">
+        <h:column>
+            <f:facet name="header">ID</f:facet>
+            <h:outputText value="#{log.id}" />
+        </h:column>
+        <h:column>
+            <f:facet name="header">Nivel</f:facet>
+            <h:outputText value="#{log.level}" />
+        </h:column>
+        <h:column>
+            <f:facet name="header">Mensagem</f:facet>
+            <h:outputText value="#{log.message}" />
+        </h:column>
+        <h:column>
+            <f:facet name="header">Detalhes</f:facet>
+            <h:outputText value="#{log.details}" escape="false" />
+        </h:column>
+        <h:column>
+            <f:facet name="header">Data</f:facet>
+            <h:outputText value="#{log.createdAt}" />
+        </h:column>
+    </h:dataTable>
+</div>
+</h:body>
+</html>

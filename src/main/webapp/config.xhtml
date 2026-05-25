@@ -1,0 +1,50 @@
+﻿<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="http://xmlns.jcp.org/jsf/html"
+      xmlns:f="http://xmlns.jcp.org/jsf/core">
+<h:head>
+    <title>Configuracao - Insecure JSF Legacy Lab</title>
+    <link rel="stylesheet" type="text/css" href="css/legacy.css" />
+</h:head>
+<h:body>
+<div class="banner">LABORATORIO INSEGURO - USO SOMENTE LOCAL E AUTORIZADO</div>
+<div class="container">
+    <div class="menu">
+        <a href="users.xhtml">Usuarios</a>
+        <a href="admin.xhtml">Admin</a>
+        <a href="logs.xhtml">Logs</a>
+    </div>
+
+    <h2>Configuracao do Sistema</h2>
+
+    <h:form>
+        <h:panelGrid columns="2" cellpadding="4">
+            <h:outputText value="Chave" />
+            <h:inputText value="#{configBean.key}" styleClass="input" />
+
+            <h:outputText value="Valor" />
+            <h:inputTextarea value="#{configBean.value}" styleClass="textarea" />
+        </h:panelGrid>
+        <h:commandButton value="Salvar Configuracao" action="#{configBean.save}" />
+    </h:form>
+
+    <p><h:outputText value="#{configBean.saveMessage}" /></p>
+    <p><h:outputText value="#{configBean.errorDetails}" escape="false" /></p>
+
+    <h:dataTable value="#{configBean.entries}" var="item" styleClass="table">
+        <h:column>
+            <f:facet name="header">ID</f:facet>
+            <h:outputText value="#{item.id}" />
+        </h:column>
+        <h:column>
+            <f:facet name="header">Chave</f:facet>
+            <h:outputText value="#{item.key}" />
+        </h:column>
+        <h:column>
+            <f:facet name="header">Valor</f:facet>
+            <h:outputText value="#{item.value}" escape="false" />
+        </h:column>
+    </h:dataTable>
+</div>
+</h:body>
+</html>

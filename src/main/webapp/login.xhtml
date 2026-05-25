@@ -1,0 +1,38 @@
+﻿<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="http://xmlns.jcp.org/jsf/html">
+<h:head>
+    <title>Login - Insecure JSF Legacy Lab</title>
+    <link rel="stylesheet" type="text/css" href="css/legacy.css" />
+</h:head>
+<h:body>
+<div class="banner">LABORATORIO INSEGURO - USO SOMENTE LOCAL E AUTORIZADO</div>
+<div class="container">
+    <h2>Login</h2>
+    <p class="warn">Aplicacao propositalmente vulneravel para validacao de pipeline AppSec.</p>
+
+    <h:form>
+        <div>
+            <h:outputLabel value="Email:" for="email" />
+            <br/>
+            <h:inputText id="email" value="#{loginBean.email}" styleClass="input" />
+        </div>
+        <div>
+            <h:outputLabel value="Senha:" for="password" />
+            <br/>
+            <h:inputSecret id="password" value="#{loginBean.password}" styleClass="input" />
+        </div>
+        <h:commandButton value="Entrar" action="#{loginBean.login}" />
+    </h:form>
+
+    <h:panelGroup rendered="#{not empty loginBean.message}">
+        <p class="warn"><h:outputText value="#{loginBean.message}" /></p>
+        <p><h:outputText value="#{loginBean.errorDetails}" escape="false" /></p>
+    </h:panelGroup>
+
+    <p><a href="register.xhtml">Criar novo usuario</a></p>
+    <p>Endpoint de debug aberto: <a href="debug/info" target="_blank">/debug/info</a></p>
+    <p>Usuarios iniciais: admin@lab.local/admin123 e user@lab.local/user123</p>
+</div>
+</h:body>
+</html>

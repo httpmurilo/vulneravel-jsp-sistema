@@ -1,0 +1,41 @@
+﻿<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="http://xmlns.jcp.org/jsf/html">
+<h:head>
+    <title>Admin - Insecure JSF Legacy Lab</title>
+    <link rel="stylesheet" type="text/css" href="css/legacy.css" />
+</h:head>
+<h:body>
+<div class="banner">LABORATORIO INSEGURO - USO SOMENTE LOCAL E AUTORIZADO</div>
+<div class="container">
+    <div class="menu">
+        <a href="users.xhtml">Usuarios</a>
+        <a href="config.xhtml">Configuracao</a>
+        <a href="logs.xhtml">Logs</a>
+        <a href="debug/info" target="_blank">Debug endpoint</a>
+    </div>
+
+    <h2>Painel Administrativo</h2>
+    <p class="warn">Acesso nao protegido de forma consistente (intencional).</p>
+
+    <p>Usuario atual: <h:outputText value="#{sessionBean.displayName}" /></p>
+    <p>Perfil atual: <h:outputText value="#{adminBean.currentUserRole}" /></p>
+    <p>Banner de ambiente: <h:outputText value="#{adminBean.environmentBanner}" /></p>
+
+    <h3>Dados internos expostos</h3>
+    <p>Token interno (falso): <h:outputText value="#{adminBean.exposedToken}" /></p>
+    <p>Sessao ativa: <h:outputText value="#{sessionBean.sessionId}" /></p>
+
+    <h:panelGroup rendered="#{adminBean.adminModeVisible}">
+        <p>Painel extra para administradores (checagem apenas visual na UI).</p>
+        <textarea class="textarea">backup.path=C:/legacy/backups
+jdbc.password=LegacyDbPass!2026
+internal.token=adm_tok_live_legacy_2f48be7f95</textarea>
+    </h:panelGroup>
+
+    <h:panelGroup rendered="#{not adminBean.adminModeVisible}">
+        <p>Perfil nao admin detectado na UI, mas a pagina segue acessivel.</p>
+    </h:panelGroup>
+</div>
+</h:body>
+</html>

@@ -1,0 +1,74 @@
+﻿<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="http://xmlns.jcp.org/jsf/html"
+      xmlns:f="http://xmlns.jcp.org/jsf/core">
+<h:head>
+    <title>Usuarios - Insecure JSF Legacy Lab</title>
+    <link rel="stylesheet" type="text/css" href="css/legacy.css" />
+</h:head>
+<h:body>
+<div class="banner">LABORATORIO INSEGURO - USO SOMENTE LOCAL E AUTORIZADO</div>
+<div class="container">
+    <div class="menu">
+        <a href="login.xhtml">Login</a>
+        <a href="register.xhtml">Cadastro</a>
+        <a href="upload.xhtml">Upload</a>
+        <a href="admin.xhtml">Admin</a>
+        <a href="config.xhtml">Configuracao</a>
+        <a href="logs.xhtml">Logs</a>
+        <a href="debug/info" target="_blank">Debug endpoint</a>
+    </div>
+
+    <h2>Listagem de Usuarios</h2>
+
+    <p>Usuario atual: <h:outputText value="#{sessionBean.displayName}" /> | Sessao: <h:outputText value="#{sessionBean.sessionId}" /></p>
+
+    <h:form>
+        <h:panelGrid columns="3" cellpadding="5">
+            <h:outputText value="Busca por nome/email" />
+            <h:inputText value="#{userBean.filter}" styleClass="input" />
+            <h:commandButton value="Buscar" action="#{userBean.loadUsers}" />
+        </h:panelGrid>
+
+        <h:dataTable value="#{userBean.users}" var="u" styleClass="table" headerClass="tableHeader" rowClasses="odd,even">
+            <h:column>
+                <f:facet name="header">ID</f:facet>
+                <h:outputText value="#{u.id}" />
+            </h:column>
+            <h:column>
+                <f:facet name="header">Nome</f:facet>
+                <h:outputText value="#{u.name}" />
+            </h:column>
+            <h:column>
+                <f:facet name="header">Email</f:facet>
+                <h:outputText value="#{u.email}" />
+            </h:column>
+            <h:column>
+                <f:facet name="header">Senha (texto puro)</f:facet>
+                <h:outputText value="#{u.password}" />
+            </h:column>
+            <h:column>
+                <f:facet name="header">Perfil</f:facet>
+                <h:outputText value="#{u.role}" />
+            </h:column>
+            <h:column>
+                <f:facet name="header">Observacao</f:facet>
+                <h:outputText value="#{u.notes}" escape="false" />
+            </h:column>
+        </h:dataTable>
+    </h:form>
+
+    <h3>Buscar usuario por ID</h3>
+    <h:form>
+        <h:inputText value="#{userBean.selectedUserId}" styleClass="input" />
+        <h:commandButton value="Consultar" action="#{userBean.findUser}" />
+    </h:form>
+
+    <h:panelGroup rendered="#{not empty userBean.selectedUser}">
+        <p>ID: <h:outputText value="#{userBean.selectedUser.id}" /></p>
+        <p>Nome: <h:outputText value="#{userBean.selectedUser.name}" /></p>
+        <p>Observacao: <h:outputText value="#{userBean.selectedUser.notes}" escape="false" /></p>
+    </h:panelGroup>
+</div>
+</h:body>
+</html>

@@ -1,0 +1,14 @@
+﻿version: "3.8"
+services:
+  vulneravel-jsp-sistema:
+    build: .
+    container_name: vulneravel-jsp-sistema
+    ports:
+      - "8080:8080"
+    environment:
+      DB_USER: sa
+      DB_PASSWORD: LegacyDbPass!2026
+      ADMIN_MASTER_PASSWORD: AdminMaster!123
+      LAB_DEBUG: "true"
+    volumes:
+      - ./src/main/webapp/uploads:/opt/lab/src/main/webapp/uploads
