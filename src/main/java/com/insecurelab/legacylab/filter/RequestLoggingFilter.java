@@ -1,4 +1,4 @@
-﻿package com.insecurelab.legacylab.filter;
+package com.insecurelab.legacylab.filter;
 
 import org.apache.log4j.Logger;
 

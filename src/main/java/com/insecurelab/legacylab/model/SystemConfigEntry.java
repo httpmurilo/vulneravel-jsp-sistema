@@ -1,4 +1,4 @@
-﻿package com.insecurelab.legacylab.model;
+package com.insecurelab.legacylab.model;
 
 public class SystemConfigEntry {
 

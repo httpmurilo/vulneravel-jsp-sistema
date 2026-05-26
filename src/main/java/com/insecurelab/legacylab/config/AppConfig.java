@@ -1,4 +1,4 @@
-﻿package com.insecurelab.legacylab.config;
+package com.insecurelab.legacylab.config;
 
 import java.io.IOException;
 import java.io.InputStream;

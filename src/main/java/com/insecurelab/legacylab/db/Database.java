@@ -1,4 +1,4 @@
-﻿package com.insecurelab.legacylab.db;
+package com.insecurelab.legacylab.db;
 
 import com.insecurelab.legacylab.config.AppConfig;
 import org.apache.log4j.Logger;

@@ -1,4 +1,4 @@
-﻿package com.insecurelab.legacylab.web;
+package com.insecurelab.legacylab.web;
 
 import com.insecurelab.legacylab.dao.LogDao;
 

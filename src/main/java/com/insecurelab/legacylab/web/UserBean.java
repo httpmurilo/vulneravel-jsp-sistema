@@ -1,4 +1,4 @@
-﻿package com.insecurelab.legacylab.web;
+package com.insecurelab.legacylab.web;
 
 import com.insecurelab.legacylab.dao.UserDao;
 import com.insecurelab.legacylab.model.User;

@@ -1,4 +1,4 @@
-﻿package com.insecurelab.legacylab.config;
+package com.insecurelab.legacylab.config;
 
 public final class SecurityConstants {
 

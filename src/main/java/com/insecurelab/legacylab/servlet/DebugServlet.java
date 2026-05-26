@@ -1,4 +1,4 @@
-﻿package com.insecurelab.legacylab.servlet;
+package com.insecurelab.legacylab.servlet;
 
 import com.insecurelab.legacylab.config.AppConfig;
 import com.insecurelab.legacylab.config.SecurityConstants;
